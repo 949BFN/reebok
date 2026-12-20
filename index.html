@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3d4c">
+<title>Reebok holiday</title>
+<style>
+  :root { --ink:#16232a; --muted:#5d6b72; --line:#e3e8ea; --sea:#0f3d4c; --sand:#f6f1e7; --accent:#d9822b; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink);
+         background:var(--sand); -webkit-text-size-adjust:100%; }
+  header { background:var(--sea); color:#fff; padding:calc(14px + env(safe-area-inset-top)) 18px 0; position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:22px; font-weight:700; }
+  header .sub { font-size:14px; opacity:.8; margin-top:2px; }
+  nav { display:flex; gap:6px; margin-top:12px; }
+  nav a { flex:1; text-align:center; color:#fff; text-decoration:none; font-size:15px; font-weight:600;
+          padding:10px 4px; border-bottom:3px solid transparent; opacity:.75; }
+  nav a.on { border-color:var(--accent); opacity:1; }
+  main { padding:12px 12px 40px; max-width:640px; margin:0 auto; }
+  section { display:none; } section.on { display:block; }
+  .day { background:var(--card); border-radius:14px; margin:0 0 12px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .day h2 { margin:0 0 6px; font-size:15px; color:var(--sea); text-transform:uppercase; letter-spacing:.06em; }
+  .day.today h2::after { content:" · today"; color:var(--accent); }
+  .it { display:flex; gap:12px; padding:8px 0; border-top:1px solid var(--line); }
+  .it:first-of-type { border-top:0; }
+  .tm { width:52px; flex:none; font-weight:700; font-size:17px; font-variant-numeric:tabular-nums; }
+  .ti { font-size:17px; line-height:1.3; }
+  .ti .pl { display:block; font-size:14px; color:var(--muted); margin-top:2px; }
+  .ti.allday { font-style:italic; }
+  .past { opacity:.45; }
+  .empty { color:var(--muted); font-size:15px; padding:6px 0; }
+  .note { background:#fff8ec; border-left:4px solid var(--accent); padding:10px 12px; border-radius:8px; font-size:15px; margin-bottom:12px; }
+  .now { background:var(--card); border-radius:14px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); margin-bottom:12px; }
+  .now .big { display:flex; align-items:center; gap:12px; }
+  .now .ic { font-size:54px; }
+  .now .tp { font-size:56px; font-weight:300; line-height:1; }
+  .now .tp small { font-size:22px; }
+  .now .cw { font-size:17px; color:var(--muted); margin-top:4px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .kv { background:var(--sand); border-radius:10px; padding:10px; }
+  .kv b { display:block; font-size:22px; font-weight:600; }
+  .kv span { font-size:13px; color:var(--muted); }
+  .fc { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  .fd { background:var(--card); border-radius:12px; padding:10px 4px; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .fd .n { font-weight:700; font-size:14px; } .fd .i { font-size:30px; margin:4px 0; }
+  .fd .h { font-size:18px; font-weight:600; } .fd .h small { color:var(--muted); font-weight:400; font-size:14px; }
+  .fd .s { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .tides { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tides .kv { background:var(--card); box-shadow:0 1px 2px rgba(0,0,0,.06); border-radius:12px; padding:12px; }
+  .foot { text-align:center; color:var(--muted); font-size:12.5px; margin-top:18px; }
+  #lock { position:fixed; inset:0; background:var(--sea); color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; z-index:10; }
+  #lock form { width:100%; max-width:340px; text-align:center; }
+  #lock h1 { font-size:26px; margin:0 0 6px; } #lock p { opacity:.8; margin:0 0 20px; }
+  #lock input[type=password] { width:100%; font-size:18px; padding:14px; border-radius:10px; border:0; margin-bottom:12px; }
+  #lock label { display:block; font-size:15px; margin-bottom:16px; opacity:.9; }
+  #lock button { width:100%; font-size:18px; padding:14px; border-radius:10px; border:0; background:var(--accent); color:#fff; font-weight:700; }
+  #lock .err { color:#ffd2b0; min-height:20px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="f">
+    <h1>Reebok holiday</h1>
+    <p>Family page. Enter the family password.</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" autofocus>
+    <label><input type="checkbox" id="rm" checked> Remember on this phone</label>
+    <button type="submit">Open</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+<header>
+  <h1>Reebok holiday</h1>
+  <div class="sub" id="sub"></div>
+  <nav>
+    <a href="#week" data-s="week" class="on">Our Week</a>
+    <a href="#weather" data-s="weather">Weather</a>
+    <a href="#whatson" data-s="whatson">What's On</a>
+  </nav>
+</header>
+<main>
+  <section id="week" class="on"></section>
+  <section id="weather"></section>
+  <section id="whatson"></section>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const P = {"salt": "XNCZg32xMSPbPBCN92vSFw==", "iter": 310000, "iv": "I48BG3cYrPxnRZR+", "ct": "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"};
+const TZ = "Africa/Johannesburg";
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function open_(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(P.salt), iterations: P.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(P.iv) }, key, b64(P.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const todayKey = () => new Date().toLocaleDateString("en-CA", { timeZone: TZ });
+const addDays = (k, n) => { const d = new Date(k + "T12:00:00+02:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA", { timeZone: TZ }); };
+const dayLabel = (k) => new Date(k + "T12:00:00+02:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: TZ });
+const shortDay = (k) => k === todayKey() ? "Today" : k === addDays(todayKey(), 1) ? "Tomorrow" : new Date(k + "T12:00:00+02:00").toLocaleDateString("en-GB", { weekday: "short", timeZone: TZ });
+const nowHM = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ });
+const fmtTime = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ });
+const fmtStamp = (iso) => iso ? new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }) : "";
+
+function icon(c, rain) {
+  if (rain !== undefined && rain !== null && (c === "rainy" || c === "pouring")) {
+    if (rain >= 10) c = "pouring"; else if (rain >= 1) c = "rainy"; else if (rain >= 0.2) return "🌦️"; else c = "partlycloudy";
+  }
+  return ({ sunny: "☀️", "clear-night": "🌙", partlycloudy: "⛅", cloudy: "☁️", rainy: "🌧️", pouring: "🌧️", fog: "🌫️",
+    lightning: "🌩️", "lightning-rainy": "⛈️", windy: "💨", "windy-variant": "💨", hail: "🌨️", snowy: "❄️" })[c] || "☁️";
+}
+const word = (c) => ({ sunny: "Sunny", "clear-night": "Clear", partlycloudy: "Partly cloudy", cloudy: "Cloudy", rainy: "Rain",
+  pouring: "Heavy rain", fog: "Fog", lightning: "Thunder", "lightning-rainy": "Thunderstorms", windy: "Windy", "windy-variant": "Windy" })[c] || (c || "");
+const compass = (d) => d == null ? "" : ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.floor((d + 11.25) / 22.5) % 16];
+const r0 = (v) => v == null ? "–" : Math.round(v);
+const r1 = (v) => v == null ? "–" : v.toFixed(1);
+
+function render(D) {
+  const tk = todayKey(), hm = nowHM();
+  document.getElementById("sub").textContent = dayLabel(tk);
+  // Our Week: today + 7 days, every day shown
+  let h = "";
+  for (let i = 0; i < 8; i++) {
+    const k = addDays(tk, i);
+    const its = D.week.filter((x) => x.d === k).sort((a, b) => (a.allday ? "" : a.t).localeCompare(b.allday ? "" : b.t));
+    if (!its.length && i > 0) continue;
+    h += `<div class="day${i === 0 ? " today" : ""}"><h2>${esc(dayLabel(k))}</h2>`;
+    if (!its.length) h += `<div class="empty">Nothing planned</div>`;
+    for (const x of its) {
+      const past = i === 0 && !x.allday && x.t && x.t < hm;
+      h += `<div class="it${past ? " past" : ""}"><div class="tm">${x.allday ? "" : esc(x.t)}</div>
+            <div class="ti${x.allday ? " allday" : ""}">${esc(x.title)}${x.place ? `<span class="pl">${esc(x.place)}</span>` : ""}</div></div>`;
+    }
+    h += `</div>`;
+  }
+  document.getElementById("week").innerHTML = h;
+
+  // Weather
+  const w = D.wx;
+  const arrow = w.wd == null ? "" : `<span style="display:inline-block;transform:rotate(${(w.wd + 180) % 360}deg)">↑</span>`;
+  let fc = w.fc.map((d) => `<div class="fd"><div class="n">${shortDay(d.d)}</div><div class="i">${icon(d.cond, d.rain)}</div>
+      <div class="h">${r0(d.hi)}° <small>${r0(d.lo)}°</small></div>
+      <div class="s">💧 ${d.rain == null ? "–" : (+d.rain).toFixed(d.rain < 10 ? 1 : 0)} mm</div><div class="s">💨 ${r0(d.gust)} km/h</div></div>`).join("");
+  const td = (lbl, x) => x ? `<div class="kv"><b>${fmtTime(x.iso)}</b><span>${lbl} · ${shortDay(new Date(x.iso).toLocaleDateString("en-CA", { timeZone: TZ }))}${x.h != null ? " · " + x.h.toFixed(2) + " m" : ""}</span></div>` : "";
+  document.getElementById("weather").innerHTML = `
+    <div class="now"><div class="big"><div class="ic">${icon(w.cond)}</div><div><div class="tp">${r1(w.t)}<small>°C</small></div>
+      <div class="cw">${esc(word(w.cond))} · feels like ${r1(w.fl)}°</div></div></div>
+      <div class="grid">
+        <div class="kv"><b>${r0(w.w)} ${arrow} <small style="font-size:15px">${compass(w.wd)}</small></b><span>Wind km/h</span></div>
+        <div class="kv"><b>${r0(w.g)}</b><span>Gust, last 15 min (km/h)</span></div>
+        <div class="kv"><b>${r0(w.soc)}%</b><span>Solar battery</span></div>
+        <div class="kv"><b>${esc(fmtStamp(D.published).split(" ").slice(-1)[0])}</b><span>Station reading</span></div>
+      </div></div>
+    <div class="fc">${fc}</div>
+    <div class="tides">${td("High tide", w.hi)}${td("Low tide", w.lo)}</div>
+    <div class="foot">Reebok weather station · forecast Open-Meteo · tides WorldTides</div>`;
+
+  // What's On
+  let o = D.note ? `<div class="note">${esc(D.note)}</div>` : "";
+  const days = [...new Set(D.whatson.map((e) => e.d))].filter((k) => k >= tk).sort();
+  for (const k of days) {
+    o += `<div class="day${k === tk ? " today" : ""}"><h2>${esc(dayLabel(k))}</h2>`;
+    for (const e of D.whatson.filter((x) => x.d === k).sort((a, b) => a.t.localeCompare(b.t))) {
+      const bits = [e.place, e.min ? e.min + " min drive" : "", e.price].filter(Boolean).map(esc).join(" · ");
+      o += `<div class="it"><div class="tm">${esc(e.t)}</div><div class="ti">${esc(e.title)}<span class="pl">${bits}</span></div></div>`;
+    }
+    o += `</div>`;
+  }
+  if (!days.length) o += `<div class="day"><div class="empty">No events listed yet.</div></div>`;
+  document.getElementById("whatson").innerHTML = o;
+  document.getElementById("foot").textContent = "Updated " + fmtStamp(D.published) + (D.whatson_updated ? " · What's On " + fmtStamp(D.whatson_updated) : "");
+}
+
+function show(s) {
+  document.querySelectorAll("section").forEach((x) => x.classList.toggle("on", x.id === s));
+  document.querySelectorAll("nav a").forEach((x) => x.classList.toggle("on", x.dataset.s === s));
+}
+document.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.s); history.replaceState(null, "", "#" + a.dataset.s); window.scrollTo(0, 0); }));
+
+async function unlock(pw, remember) {
+  const D = await open_(pw);
+  if (remember) localStorage.setItem("reebok_pw", pw);
+  document.getElementById("lock").remove();
+  render(D);
+  const s = location.hash.slice(1); if (["week", "weather", "whatson"].includes(s)) show(s);
+}
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err"); err.textContent = "Opening…";
+  try { await unlock(document.getElementById("pw").value.trim(), document.getElementById("rm").checked); }
+  catch { err.textContent = "That password did not work."; }
+});
+const saved = localStorage.getItem("reebok_pw");
+if (saved) unlock(saved, true).catch(() => localStorage.removeItem("reebok_pw"));
+</script>
+</body>
+</html>
